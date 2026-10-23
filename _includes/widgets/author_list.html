@@ -1,6 +1,7 @@
 {%- assign authors = include.authors -%}
 {%- assign has_eq_contrib = false -%}
 {%- assign has_corresponding = false -%}
+{%- assign has_project_leader = false -%}
 
 {%- for _key in authors -%}
 {%- assign last_char = _key | slice: -1, 1%}
@@ -14,6 +15,10 @@
 {%- assign key = _key | split: "*" | first -%}
 {%- assign mark = "*" -%}
 {%- assign has_eq_contrib = true -%}
+{%- elsif last_char == "†" -%}
+{%- assign key = _key | split: "†" | first -%}
+{%- assign mark = "<sup>†</sup>" -%}
+{%- assign has_project_leader = true -%}
 {%- elsif last_char == "#" -%}
 {%- assign key = _key | split: "#" | first -%}
 {%- assign mark = '<sup>#</sup>' -%}
@@ -46,7 +51,7 @@
         {%- endfor -%}
 
 
-        {%- if has_eq_contrib or has_corresponding %}
+        {%- if has_eq_contrib or has_corresponding or has_project_leader %}
         <span class="text-muted">(
             {%- if has_eq_contrib -%}
             * <i>equal contribution</i>
@@ -54,6 +59,10 @@
             {%- if has_corresponding -%}
             {%- if has_eq_contrib -%}, {% endif -%}
             <sup>#</sup> <i>corresponding author</i>
+            {%- endif -%}
+            {%- if has_project_leader -%}
+            {%- if has_eq_contrib or has_corresponding -%}, {% endif -%}
+            <sup>†</sup> <i>project leader</i>
             {%- endif -%}
             )</span>
         {%- endif -%}
