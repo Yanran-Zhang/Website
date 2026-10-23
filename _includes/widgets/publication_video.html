@@ -1,0 +1,4 @@
+<a class="publication-video" href="{{ include.item.video | relative_url }}" target="_blank" rel="noopener" aria-label="Watch full video: {{ include.item.title | escape }}">
+    <video class="publication-video-preview" data-src="{{ include.item.preview_video | relative_url }}" poster="{{ include.item.cover | relative_url }}" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <span class="publication-video-badge" aria-hidden="true">10s preview ↗</span>
+</a>

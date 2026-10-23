@@ -91,3 +91,41 @@ div.lazy {
 .email-text {
     font-family: Source Code Pro, monospace;
 }
+
+/* Optional video covers use the same publication card column as static images. */
+.publication-video {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 0.2rem;
+    background: #edf0eb;
+}
+.publication-video-preview {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.publication-video-badge {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    padding: 2px 5px;
+    border-radius: 3px;
+    background: rgba(20, 35, 28, 0.82);
+    color: #fff;
+    font: 10px/1.4 sans-serif;
+    pointer-events: none;
+}
+.publication-video:focus-visible {
+    outline: 2px solid #007bff;
+    outline-offset: 3px;
+}
+@media (max-width: 767.98px) {
+    .publication-video {
+        max-width: 320px;
+        margin-bottom: 12px;
+    }
+}
